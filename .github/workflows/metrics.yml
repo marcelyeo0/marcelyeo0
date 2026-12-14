@@ -1,6 +1,6 @@
 # À placer dans : marcelyeo0/marcelyeo0/.github/workflows/metrics.yml
 # Prérequis : créer un token (Settings > Developer settings > Personal access tokens, scopes public_repo + read:user)
-# et l'ajouter en secret du repo sous le nom METRICS_TOKEN.
+# et l'ajouter en secret du repo sous le nom PROFILE_TOKEN.
 name: Metrics
 on:
   schedule: [{ cron: "0 */12 * * *" }]   # toutes les 12 h
@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: lowlighter/metrics@latest
         with:
-          token: ${{ secrets.METRICS_TOKEN }}
+          token: ${{ secrets.PROFILE_TOKEN }}
           filename: github-metrics.svg
           user: marcelyeo0
           template: classic

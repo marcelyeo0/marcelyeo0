@@ -1,5 +1,5 @@
 # Carte isométrique des contributions (assets/iso-*.svg)
-# Utilise METRICS_TOKEN si présent (compte aussi les contributions privées), sinon le token par défaut.
+# Utilise PROFILE_TOKEN si présent (compte aussi les contributions privées), sinon le token par défaut.
 name: Isometric
 on:
   schedule: [{ cron: "17 5 * * *" }]   # tous les jours vers 6 h (Paris)
@@ -17,7 +17,7 @@ jobs:
         with: { python-version: "3.12" }
       - name: Générer la carte
         env:
-          GH_TOKEN: ${{ secrets.METRICS_TOKEN || github.token }}
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
         run: python scripts/isometric.py ${{ github.repository_owner }} --lang en --out assets
       - name: Commit
         run: |
