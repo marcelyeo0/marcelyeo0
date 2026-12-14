@@ -159,7 +159,7 @@ def shade(hex_color, f):
 def level(n, mx):
     if n == 0:
         return 0
-    q = n / mx
+    q = min(n / mx, 1)
     return 1 if q <= .25 else 2 if q <= .5 else 3 if q <= .75 else 4
 
 
@@ -173,7 +173,10 @@ def render(weeks, st, theme, login):
     oy = header + 30 + H
     nweeks = len(weeks)
     height = int(oy + (nweeks + 7) * b + 40)
-    mx = max(st["busiest"][1], 1)
+    # échelle robuste : un jour exceptionnel ne doit pas écraser tout le reste
+    nz = sorted(n for w in weeks for _, n in w if n)
+    p90 = nz[int(.9 * (len(nz) - 1))] if nz else 1
+    mx = max(1, min(st["busiest"][1], p90 * 2))
 
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{height}" '
            f'viewBox="0 0 {W} {height}" font-family="-apple-system,BlinkMacSystemFont,'
@@ -201,7 +204,7 @@ def render(weeks, st, theme, login):
         y = oy + (wi + di) * b
         lv = level(n, mx)
         top = t["levels"][lv] if n else t["empty"]
-        h = 3 + (H - 3) * (n / mx) ** 0.85 if n else 2
+        h = (6 + (H - 6) * min(n / mx, 1) ** 0.6 + (8 if n > mx else 0)) if n else 2
         pts = lambda P: " ".join(f"{px:.1f},{py:.1f}" for px, py in P)
         topf = [(x, y - h), (x + a, y + b - h), (x, y + 2 * b - h), (x - a, y + b - h)]
         left = [(x - a, y + b - h), (x, y + 2 * b - h), (x, y + 2 * b), (x - a, y + b)]
